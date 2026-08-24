@@ -1,0 +1,134 @@
+/* --- ベースのスタイル --- */
+body {
+    font-family: sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* 共通：コンテンツ幅を中央寄せして読みやすくする */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* 見出し */
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* --- ヘッダー --- */
+header {
+    background: #fffc; /* 半透明の白 */
+    padding: 15px 20px;
+    position: fixed; /* 画面の上に固定 */
+    width: 100%;
+    top: 0;
+    box-sizing: border-box;
+    z-index: 100;
+}
+header h1 {
+    font-size: 1.2rem;
+    margin: 0;
+    color: #555;
+}
+
+/* --- メインビジュアル（画像＋キャッチコピー） --- */
+.hero {
+    /* 背景画像 */
+    background-image:
+        linear-gradient(#0005,#003),
+        url("cafe.png");
+    background-size: cover;
+    background-position: center;
+    height: 400px; /* 高さをしっかり取る */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    margin-top: 56px;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    color: white;
+    text-shadow: 0 2px 4px #0003; 
+    margin: 0;
+}
+
+/* --- 各セクション --- */
+/* :nth-of-type(even)⇒交互にデザインをつける */
+section:nth-of-type(even) {
+    background: #b0a59f;
+}
+
+/* --- リスト（メニュー・アクセス） --- */
+dl {
+    border-bottom: 1px solid #eee;
+}
+
+div.row {
+    display: flex;
+    border-top: 1px solid #eee;
+    padding: 15px 0;
+}
+
+dt {
+    width: 30%;
+    font-weight: bold;
+    padding-right: 20px;
+    box-sizing: border-box;
+}
+
+dd {
+    width: 70%;
+    margin: 0;
+}
+
+/* --- フッター --- */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-size: 0.8rem;
+}
+
+/* --- レスポンシブデザインの設定 (画面幅 600px 以下) --- */
+@media (max-width: 600px) {
+    h2 {
+        font-size: 2rem;
+    }
+
+    .hero {
+        height: 250px;
+    }
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+
+    /* 横並びを解除して縦並びにする */
+    .row {
+        /* 項目名を上に、内容を下に */
+        flex-direction: column;
+    }
+
+    dt {
+        /* 横幅いっぱいに広げる */
+        width: 100%;
+        padding-bottom: 5px;
+    }
+
+    dd {
+        /* 横幅いっぱいに */
+        width: 100%;
+        /* 少しだけ右にずらす */
+        padding-left: 10px; 
+        box-sizing: border-box;
+    }
+}
